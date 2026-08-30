@@ -10,7 +10,7 @@ file(GLOB SRC_FILES ${PROJECT_SOURCE_DIR}/src/*.cpp ${PROJECT_SOURCE_DIR}/src/*.
     ${PROJECT_SOURCE_DIR}/src/YOHANE_BID/*.cpp ${PROJECT_SOURCE_DIR}/src/YOHANE_BID/*.h
     ${PROJECT_SOURCE_DIR}/src/ModLoader/*.cpp ${PROJECT_SOURCE_DIR}/src/ModLoader/*.h
     ${PROJECT_SOURCE_DIR}/src/logging/*.cpp ${PROJECT_SOURCE_DIR}/src/logging/*.h)
-ADD_LIBRARY(YohaneBIDModLoader SHARED src/version/version_asm.asm src/version/version.h src/version/version.def ${SRC_FILES})
+ADD_LIBRARY(YohaneBIDModLoader SHARED src/dinput8/dinput8_asm.asm src/dinput8/dinput8.h src/dinput8/dinput8.def ${SRC_FILES})
 if (MSVC)
   # Async exception handling
   # default CMAKE_CXX_FLAGS forces /EHsc so we need to clean it there

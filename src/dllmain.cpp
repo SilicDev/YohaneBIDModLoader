@@ -18,7 +18,7 @@
 #include "ModLoader/Memory.h"
 #include "ModLoader/ModInfo.h"
 #include "ModLoader/string.h"
-#include "version/version.h"
+#include "dinput8/dinput8.h"
 #include "YOHANE_BID/Enums.h"
 #include "YOHANE_BID/Functions.h"
 #include "YOHANE_BID/HelperFunctions.h"
@@ -187,7 +187,7 @@ void __cdecl OnFrameHook(void* window)
     last_time = time;
 }
 
-void __cdecl InitModLoader(void)
+void __cdecl InitModLoaderEarly(void)
 {
     std::filesystem::create_directories(".mods/.modloader");
     FILE* f = nullptr;
@@ -254,7 +254,11 @@ void __cdecl InitModLoader(void)
     logging::info("Initialising Mod Loader...");
 
     initCrashDump();
+}
 
+void __cdecl InitModLoader(void)
+{
+    IniFile loader_config = IniFile(".mods/.modloader/config.ini");
     logging::info("Loading mods...");
     std::string active_mods = loader_config.getString("Profile", "active_mods", "");
     std::vector<std::pair<const std::string, const std::string>> errors;
@@ -393,9 +397,7 @@ HWND WINAPI CreateWindowExAHook(
 
 HRESULT WINAPI OleInitializeHook(LPVOID lpReseverd)
 {
-    logging::debug("Hooking FileOpen for OnFileOpen"); // If this gets printed this got called a second time. How did we get here?
-    // we hook this early to allow file replacements (especially save files)
-    // TODO: May need to move all mod init here and defer the init calls to prevent breaking code that relies on the MainWindowHandle existing
+    logging::debug("Hooking FileOpen for OnFileOpen");
     on_file_open = std::make_shared<FunctionHook<FILE**, FILE**, char*, int32_t, int32_t>>(FileOpen);
     on_file_open->Hook(OnFileOpen);
     return OleInitialize(lpReseverd);
@@ -405,6 +407,7 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved) {
     mHinst = hinstDLL;
     switch (fdwReason) {
         case DLL_PROCESS_ATTACH:
+            InitModLoaderEarly();
 
             LoadOriginalDll();
 

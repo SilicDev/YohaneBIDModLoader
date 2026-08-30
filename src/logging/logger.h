@@ -1,3 +1,5 @@
+#pragma once
+
 #include <string>
 #include <chrono>
 #include <unordered_map>
