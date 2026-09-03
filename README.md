@@ -5,7 +5,7 @@ Heavily inspired by the SA2 Mod Loader due to my prior experience with it and si
 
 ### User Setup
 
-Rename the mod loader dll to `version.dll` and place it next to the game.exe.
+Rename the mod loader dll to `dinput8.dll` and place it next to the game.exe.
 Launch the game and the dll will finish the rest of the setup.
 The mod loader settings will then be found in `.mods/.modloader/config.ini`
 
