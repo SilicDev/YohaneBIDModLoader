@@ -271,6 +271,8 @@ void __cdecl InitModLoader(void)
     for (size_t i = 0; i < mods.size(); i++)
     {
         std::string mod_name = trim(mods[i]);
+        if (mod_name.empty())
+            continue;
         std::string mod_dir = ".mods\\" + mod_name;
         std::string mod_ini_file_path = mod_dir + "\\mod.ini";
         FILE* mod_ini_file = nullptr;
