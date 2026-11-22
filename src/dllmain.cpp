@@ -12,6 +12,7 @@
 
 #include "Events.h"
 #include "CrashDump.h"
+#include "Codes.h"
 #include "logging/logger.h"
 #include "ModLoader/IniFile.h"
 #include "ModLoader/FunctionHook.h"
@@ -258,6 +259,9 @@ void __cdecl InitModLoaderEarly(void)
 
 void __cdecl InitModLoader(void)
 {
+    logging::info("Initialising Codes...");
+    setupCodes();
+
     IniFile loader_config = IniFile(".mods/.modloader/config.ini");
     logging::info("Loading mods...");
     std::string active_mods = loader_config.getString("Profile", "active_mods", "");

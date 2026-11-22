@@ -13,6 +13,7 @@ DataPointer(DBInfo<ExpendablesDBEntry>, expendable_db, (0x117f5c0 + base));
 DataPointer(DBInfo<ItemDBEntry>, item_db, (0x117f5e0 + base));
 DataPointer(DBInfo<EquipmentDBEntry>, equipment_db, (0x117f600 + base));
 DataPointer(DBInfo<SampleDBEntry>, sample_db, (0x117f620 + base));
+DataPointer(IceTSingleton<IceSoundEng>*, IceSSoundEng, (0x1212ba0 + base));
 DataPointer(MainData*, main_data, (0x166B418 + base));
 DataPointer(uint32_t, item_messages, (0x1664150 + base));
 DataPointer(HWND, MainWindowHandle, (0x166bbd8 + base));
