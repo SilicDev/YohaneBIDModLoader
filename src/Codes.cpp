@@ -3,6 +3,8 @@
 #include <memory>
 
 #include "ModLoader/FunctionHook.h"
+#include "ModLoader/IniFile.h"
+#include "ModLoader/Memory.h"
 
 #include "YOHANE_BID/HelperFunctions.h"
 
@@ -10,6 +12,9 @@ std::shared_ptr<FunctionHook<void, uint8_t>> set_master_volume;
 std::shared_ptr<FunctionHook<void, uint8_t>> set_bgm_volume;
 std::shared_ptr<FunctionHook<void, uint8_t>> set_se_volume;
 std::shared_ptr<FunctionHook<void, uint8_t>> set_voices_volume;
+
+FuncPointer(bool, Supports120FPS, (), (0x0a887a0 + base));
+std::shared_ptr<FunctionHook<bool>> supports_120_fps;
 
 std::shared_ptr<IniFile> codes_config;
 
@@ -123,6 +128,13 @@ void SetVoicesVolumeOverride(uint8_t volume)
     }
 }
 
+bool Supports120FPSOverride()
+{
+    if (codes_config->getBool("", "forceallow120fps"))
+        return true;
+    return supports_120_fps->CallOriginal();
+}
+
 void setupCodes()
 {
     codes_config = std::make_shared<IniFile>(".mods/.modloader/codes.ini");
@@ -138,4 +150,7 @@ void setupCodes()
 
     set_voices_volume = std::make_shared<FunctionHook<void, uint8_t>>(SetVoicesVolume);
     set_voices_volume->Hook(SetVoicesVolumeOverride);
+
+    supports_120_fps = std::make_shared<FunctionHook<bool>>(Supports120FPS);
+    supports_120_fps->Hook(Supports120FPSOverride);
 }
