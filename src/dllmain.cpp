@@ -33,6 +33,7 @@ extern HelperFunctions helperFunctions;
 
 static bool debug_log = false;
 static bool debug_console = false;
+static bool create_crash_reports = false;
 static std::string save_redirect_path;
 
 std::vector<Mod> modlist;
@@ -254,7 +255,9 @@ void __cdecl InitModLoaderEarly(void)
     logging::info("");
     logging::info("Initialising Mod Loader...");
 
-    initCrashDump();
+    create_crash_reports = loader_config.getBool("DEBUG", "crash");
+    if (create_crash_reports)
+        initCrashDump();
 }
 
 void __cdecl InitModLoader(void)
