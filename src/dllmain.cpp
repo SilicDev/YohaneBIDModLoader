@@ -12,7 +12,7 @@
 
 #include "Events.h"
 #include "CrashDump.h"
-#include "Codes.h"
+#include "Patches.h"
 #include "logging/logger.h"
 #include "ModLoader/IniFile.h"
 #include "ModLoader/FunctionHook.h"
@@ -262,8 +262,8 @@ void __cdecl InitModLoaderEarly(void)
 
 void __cdecl InitModLoader(void)
 {
-    logging::info("Initialising Codes...");
-    setupCodes();
+    logging::info("Initialising Patches...");
+    setupPatches();
 
     IniFile loader_config = IniFile(".mods/.modloader/config.ini");
     logging::info("Loading mods...");

@@ -1,4 +1,4 @@
-#include "Codes.h"
+#include "Patches.h"
 
 #include <memory>
 
@@ -16,11 +16,11 @@ std::shared_ptr<FunctionHook<void, uint8_t>> set_voices_volume;
 FuncPointer(bool, Supports120FPS, (), (0x0a887a0 + base));
 std::shared_ptr<FunctionHook<bool>> supports_120_fps;
 
-std::shared_ptr<IniFile> codes_config;
+std::shared_ptr<IniFile> patches_config;
 
 void SetMasterVolumeOverride(uint8_t volume)
 {
-    if (codes_config->getBool("", "allowmutesound"))
+    if (patches_config->getBool("allowmutesound", "Enabled"))
     {
         float actual_volume = ((float)volume * 0.6f) / 10.0f + 0.3f;
         if (volume == 0)
@@ -46,7 +46,7 @@ void SetMasterVolumeOverride(uint8_t volume)
 
 void SetBGMVolumeOverride(uint8_t volume)
 {
-    if (codes_config->getBool("", "allowmutesound"))
+    if (patches_config->getBool("allowmutesound", "Enabled"))
     {
         float actual_volume = ((float)volume * 0.6f) / 10.0f + 0.4f;
         if (volume == 0)
@@ -74,7 +74,7 @@ void SetBGMVolumeOverride(uint8_t volume)
 
 void SetSEVolumeOverride(uint8_t volume)
 {
-    if (codes_config->getBool("", "allowmutesound"))
+    if (patches_config->getBool("allowmutesound", "Enabled"))
     {
         float actual_volume = ((float)volume * 0.6f) / 10.0f + 0.4f;
         if (volume == 0)
@@ -102,7 +102,7 @@ void SetSEVolumeOverride(uint8_t volume)
 
 void SetVoicesVolumeOverride(uint8_t volume)
 {
-    if (codes_config->getBool("", "allowmutesound"))
+    if (patches_config->getBool("allowmutesound", "Enabled"))
     {
         float actual_volume = ((float)volume * 0.6f) / 10.0f + 0.4f;
         if (volume == 0)
@@ -130,14 +130,14 @@ void SetVoicesVolumeOverride(uint8_t volume)
 
 bool Supports120FPSOverride()
 {
-    if (codes_config->getBool("", "forceallow120fps"))
+    if (patches_config->getBool("forceallow120fps", "Enabled"))
         return true;
     return supports_120_fps->CallOriginal();
 }
 
-void setupCodes()
+void setupPatches()
 {
-    codes_config = std::make_shared<IniFile>(".mods/.modloader/codes.ini");
+    patches_config = std::make_shared<IniFile>(".mods/.modloader/patches.ini");
 
     set_master_volume = std::make_shared<FunctionHook<void, uint8_t>>(SetMasterVolume);
     set_master_volume->Hook(SetMasterVolumeOverride);
