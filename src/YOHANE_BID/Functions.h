@@ -18,11 +18,12 @@ FuncPointer(float, GetEquipmentEffectStrength, (EquipmentEffect), (0x0b6020 + ba
 FuncPointer(IceVariant*, CreateVariantFromString, (IceVariant*, char*, uint64_t), (0x0bb360 + base));
 FuncPointer(IceVariant*, CreateVariantFromCStr, (IceVariant*, char*), (0x0bb490 + base));
 FuncPointer(void, ClearVariant, (IceVariant*), (0x0bbdc0 + base));
+FuncPointer(void, CreateVariantFromFormat, (IceVariant*, const char*, ...), (0x0c13e0 + base));
 FuncPointer(char*, VariantGetCStr, (IceVariant*), (0x0de8d0 + base));
 FuncPointer(void, VariantToString, (IceVariant*), (0x0de900 + base));
 FuncPointer(uint32_t, VariantGetHash, (IceVariant*), (0x0deb40 + base));
-FuncPointer(void, OnEnemyKill, (void*), (0x359e60 + base));
-FuncPointer(bool, OnBreakableHit, (void*, int64_t, void*), (0x489bb0 + base));
+FuncPointer(void, OnEnemyKill, (void*), (0x359e60 + base)); // cEmWork::virtual107
+FuncPointer(bool, OnBreakableHit, (void*, int64_t, void*), (0x489bb0 + base)); // cGmkWork04::scalar_deleting_destructor
 FuncPointer(void, SetMasterVolume, (uint8_t), (0x5f73c0 + base));
 FuncPointer(void, SetBGMVolume, (uint8_t), (0x5f7440 + base));
 FuncPointer(void, SetSEVolume, (uint8_t), (0x5f74f0 + base));
@@ -44,6 +45,7 @@ FuncPointer(char, GetParlorCutsceneIDToPlay, (), (0x972440 + base));
 FuncPointer(void*, GetFlagsStructBase, (), (0x09a74e0 + base));
 FuncPointer(uint32_t, NextInt, (), (0x09a7620 + base));
 FuncPointer(SaveData*, GetSaveGame, (byte), (0x9bb270 + base));
+FuncPointer(LPCRITICAL_SECTION, GetMainCriticalSection, (void), (0x9bef20 + base));
 FuncPointer(FILE**, FileOpen, (FILE**, char*, int32_t, int32_t), (0xa50cf0 + base));
 FuncPointer(LPVOID, AllocBytes, (uint64_t), (0xc79b44 + base));
 FuncPointer(void, FreeMemory, (LPVOID), (0xca42e0 + base));

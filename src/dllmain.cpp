@@ -39,6 +39,8 @@ static std::string save_redirect_path;
 std::vector<Mod> modlist;
 std::unordered_map<std::string, std::string> file_map;
 
+constexpr int modLoaderVersion[3] = { 0, 0, 5 };
+
 std::shared_ptr<FunctionHook<FILE**, FILE**, char*, int32_t, int32_t>> on_file_open;
 FILE** __fastcall OnFileOpen(FILE** _file, char* path, int32_t param_3, int32_t mode)
 {
@@ -62,6 +64,23 @@ void __cdecl OnExitHook(uint32_t exitcode, int param_1, int param_2)
 {
     onExitEvent.Raise();
     on_exit->CallOriginal(exitcode, param_1, param_2);
+}
+
+FuncPointer(void, SetupTitleScreen, (void*), (0x09961b0 + base));
+std::shared_ptr<FunctionHook<void, void*>> setup_title_screen;
+FuncPointer(void, FUN_140472a80, (uint64_t, char*, uint64_t*), (0x0472a80 + base));
+DataPointer(uint64_t, DAT_1416619a0, (0x16619a0 + base));
+void SetupTitleScreenOverride(void* param_1)
+{
+    setup_title_screen->CallOriginal(param_1);
+
+    FUN_140472a80((uint64_t)param_1 + 0x5b0,
+        (char*)u8"<name/Main>©PROJECT YOHANE\x3000©INTI CREATES CO., LTD.\x3000©HAPPINET<name>",
+        &DAT_1416619a0);
+    IceVariant variant = IceVariant();
+    CreateVariantFromFormat(&variant, "Mod Loader ver %d.%d.%d", modLoaderVersion[0], modLoaderVersion[1], modLoaderVersion[2]);
+    FUN_140472a80((uint64_t)param_1 + 0x750, VariantGetCStr(&variant), &DAT_1416619a0);
+    ClearVariant(&variant);
 }
 
 static std::string line;
@@ -380,6 +399,8 @@ void __cdecl InitModLoader(void)
     logging::debug("Hooking Exit for OnExitHook");
     on_exit = std::make_shared<FunctionHook<void, uint32_t, int, int>>(Exit);
     on_exit->Hook(OnExitHook);
+    setup_title_screen = std::make_shared<FunctionHook<void, void*>>(SetupTitleScreen);
+    setup_title_screen->Hook(SetupTitleScreenOverride);
 
     modloaderInitialised = true;
 }
