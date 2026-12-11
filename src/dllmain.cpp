@@ -74,9 +74,6 @@ void SetupTitleScreenOverride(void* param_1)
 {
     setup_title_screen->CallOriginal(param_1);
 
-    FUN_140472a80((uint64_t)param_1 + 0x5b0,
-        (char*)u8"<name/Main>©PROJECT YOHANE\x3000©INTI CREATES CO., LTD.\x3000©HAPPINET<name>",
-        &DAT_1416619a0);
     IceVariant variant = IceVariant();
     CreateVariantFromFormat(&variant, "Mod Loader ver %d.%d.%d", modLoaderVersion[0], modLoaderVersion[1], modLoaderVersion[2]);
     FUN_140472a80((uint64_t)param_1 + 0x750, VariantGetCStr(&variant), &DAT_1416619a0);
