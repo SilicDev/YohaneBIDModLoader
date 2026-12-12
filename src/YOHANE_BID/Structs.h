@@ -243,10 +243,8 @@ struct IceVariant {
 #pragma pack()
 
 template<typename T>
-struct IceTSharedInstance
+struct IceTSharedInstance // probably does some magic to prevent deadlocks
 {
-    void** vftable;
-    T data;
 };
 
 struct IceSingletonBase
@@ -291,3 +289,4 @@ struct IceSoundEng
     int64_t field_0x160;
 };
 #pragma pack()
+

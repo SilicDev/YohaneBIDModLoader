@@ -4,10 +4,11 @@
 
 #include "../ModLoader/Memory.h"
 #include "Structs.h"
+#include "classes/cApplication.h"
 
 DataArrayPointer(LootTable*, loot_tables, (0xe28650 + base), 99);
 DataArrayPointer(YenLootTable*, yen_loot_tables, (0xe28970 + base), 8);
-DataPointer(void*, flags_struct, (0x115B498 + base));
+DataPointer(cApplication*, application, (0x115B498 + base));
 DataPointer(DBInfo<ItemCreateDBEntry>, item_create_db, (0x117f5a0 + base));
 DataPointer(DBInfo<ExpendablesDBEntry>, expendable_db, (0x117f5c0 + base));
 DataPointer(DBInfo<ItemDBEntry>, item_db, (0x117f5e0 + base));
