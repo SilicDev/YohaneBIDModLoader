@@ -27,7 +27,12 @@ struct FlagsStruct
     uint8_t data_0x230[0x8];
     uint64_t ingame_time;
     bool ingame_flag;
-    uint8_t data_0x241[0x11F];
+    uint8_t data_0x241[0x5F];
+    uint32_t* data_0x2A0;
+    uint32_t* data_0x2A8;
+    uint32_t* data_0x2B0;
+    bool crafting_indicator;
+    uint8_t data_0x2b9[0x9F];
     bool is_dead;
 };
 #pragma pack()
