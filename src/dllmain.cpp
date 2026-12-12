@@ -66,17 +66,21 @@ void __cdecl OnExitHook(uint32_t exitcode, int param_1, int param_2)
     on_exit->CallOriginal(exitcode, param_1, param_2);
 }
 
-FuncPointer(void, SetupTitleScreen, (void*), (0x09961b0 + base));
+FuncPointer(void, SetupTitleScreen, (void* uiTitle), (0x09961b0 + base));
 std::shared_ptr<FunctionHook<void, void*>> setup_title_screen;
-FuncPointer(void, FUN_140472a80, (uint64_t, char*, uint64_t*), (0x0472a80 + base));
-DataPointer(uint64_t, DAT_1416619a0, (0x16619a0 + base));
-void SetupTitleScreenOverride(void* param_1)
+FuncPointer(void, SetTextParamsToRender, (uint64_t obj, char* text, uint32_t*, uint32_t, HorizontalAlignment h_align, VerticalAlignment v_align, float size, uint32_t font), (0x0472870 + base));
+FuncPointer(void, SetStringToRender, (uint64_t obj, char* text, uint64_t*), (0x0472a80 + base));
+DataPointer(uint64_t, DAT_1416619a0, (0x16619a0 + base)); // TextHelper?
+DataPointer(uint32_t, DAT_1416b25f0, (0x16b25f0 + base)); // FontHelper?
+FuncPointer(void, SetTextToRender, (void* _unused, uint64_t obj, char* text, HorizontalAlignment h_align, float size, float red, float green, float blue), (0x0996e70 + base));
+void SetupTitleScreenOverride(void* uiTitle)
 {
-    setup_title_screen->CallOriginal(param_1);
+
+    setup_title_screen->CallOriginal(uiTitle);
 
     IceVariant variant = IceVariant();
     CreateVariantFromFormat(&variant, "Mod Loader ver %d.%d.%d", modLoaderVersion[0], modLoaderVersion[1], modLoaderVersion[2]);
-    FUN_140472a80((uint64_t)param_1 + 0x750, VariantGetCStr(&variant), &DAT_1416619a0);
+    SetTextToRender(nullptr, (uint64_t)uiTitle + 0x750, VariantGetCStr(&variant), HorizontalAlignment::RIGHT, 37.0, 0.0, 31.0, 67.0);
     ClearVariant(&variant);
 }
 
