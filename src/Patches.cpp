@@ -26,7 +26,7 @@ void SetMasterVolumeOverride(uint8_t volume)
         {
             actual_volume = 0.00001f;
         }
-        int64_t unkwnll1 = *(int64_t*)(*(int64_t*)(GetApplication()->data.data) + 0x508);
+        int64_t unkwnll1 = *(int64_t*)((int64_t)(GetApplication()->data.data) + 0x508);
         *(float*)(unkwnll1 + 0xd4) = actual_volume;
         void* unknwnV1 = (uint64_t*)IceSSoundEng->data.field_0x0[3];
         if (unknwnV1 != nullptr)
@@ -50,7 +50,7 @@ void SetBGMVolumeOverride(uint8_t volume)
         {
             actual_volume = 0.00001f;
         }
-        int64_t unkwnll1 = *(int64_t*)(*(int64_t*)(GetApplication()->data.data) + 0x508);
+        int64_t unkwnll1 = *(int64_t*)((int64_t)(GetApplication()->data.data) + 0x508);
         float unkwnf1 = *(float*)(unkwnll1 + 0xf4);
         *(float*)(unkwnll1 + 0xd8) = actual_volume;
         IceSSoundEng->data.field_0xb8 = 0;
@@ -76,7 +76,7 @@ void SetSEVolumeOverride(uint8_t volume)
         {
             actual_volume = 0.00001f;
         }
-        int64_t unkwnll1 = *(int64_t*)(*(int64_t*)(GetApplication()->data.data) + 0x508);
+        int64_t unkwnll1 = *(int64_t*)((int64_t)(GetApplication()->data.data) + 0x508);
         float unkwnf1 = *(float*)(unkwnll1 + 0xfc);
         *(float*)(unkwnll1 + 0xe0) = actual_volume;
         IceSSoundEng->data.field_0xf0 = 0;
@@ -102,7 +102,7 @@ void SetVoicesVolumeOverride(uint8_t volume)
         {
             actual_volume = 0.00001f;
         }
-        int64_t unkwnll1 = *(int64_t*)(*(int64_t*)(GetApplication()->data.data) + 0x508);
+        int64_t unkwnll1 = *(int64_t*)((int64_t)(GetApplication()->data.data) + 0x508);
         float unkwnf1 = *(float*)(unkwnll1 + 0x100);
         *(float*)(unkwnll1 + 0xe4) = actual_volume;
         IceSSoundEng->data.field_0x10c = 0;
