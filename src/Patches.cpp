@@ -26,13 +26,14 @@ void SetMasterVolumeOverride(uint8_t volume)
         {
             actual_volume = 0.00001f;
         }
-        int64_t unkwnll1 = *(int64_t*)((int64_t)(GetApplication()->data.data) + 0x508);
-        *(float*)(unkwnll1 + 0xd4) = actual_volume;
-        void* unknwnV1 = (uint64_t*)IceSSoundEng->data.field_0x0[3];
+        cSoundManager* snd_mgr = GetApplication()->data.data->soundManager;
+        snd_mgr->data.master_volume = actual_volume;
+        void* unknwnV1 = IceSSoundEng->data.impl->data.field_0x10;
         if (unknwnV1 != nullptr)
         {
             typedef void(__cdecl* volume_func)(void*, float, uint8_t);
-            ((volume_func) * (int64_t*)((int64_t) * (uint64_t*)unknwnV1 + 0x60))(unknwnV1, actual_volume * *(float*)(unkwnll1 + 0xd0), 0);
+            volume_func* func = (volume_func*)(*(uint64_t*)unknwnV1 + 0x60);
+            (*func)(unknwnV1, actual_volume * snd_mgr->data.master_volume_factor, 0);
         }
     }
     else
@@ -50,16 +51,16 @@ void SetBGMVolumeOverride(uint8_t volume)
         {
             actual_volume = 0.00001f;
         }
-        int64_t unkwnll1 = *(int64_t*)((int64_t)(GetApplication()->data.data) + 0x508);
-        float unkwnf1 = *(float*)(unkwnll1 + 0xf4);
-        *(float*)(unkwnll1 + 0xd8) = actual_volume;
-        IceSSoundEng->data.field_0xb8 = 0;
-        IceSSoundEng->data.field_0xac = actual_volume * unkwnf1;
+        cSoundManager* snd_mgr = GetApplication()->data.data->soundManager;
+        float factor = snd_mgr->data.bgm_volume_factor1;
+        snd_mgr->data.bgm_volume1 = actual_volume;
+        IceSSoundEng->data.bgm_volume_flag1 = 0;
+        IceSSoundEng->data.bgm_volume1 = actual_volume * factor;
 
-        *(float*)(unkwnll1 + 0xf0) = actual_volume;
-        unkwnf1 = *(float*)(unkwnll1 + 0x10c);
-        IceSSoundEng->data.field_0x160 = 0;
-        IceSSoundEng->data.field_0x154 = actual_volume * unkwnf1;
+        snd_mgr->data.bgm_volume2 = actual_volume;
+        factor = snd_mgr->data.bgm_volume_factor2;
+        IceSSoundEng->data.bgm_volume_flag2 = 0;
+        IceSSoundEng->data.bgm_volume2 = actual_volume * factor;
     }
     else
     {
@@ -76,16 +77,16 @@ void SetSEVolumeOverride(uint8_t volume)
         {
             actual_volume = 0.00001f;
         }
-        int64_t unkwnll1 = *(int64_t*)((int64_t)(GetApplication()->data.data) + 0x508);
-        float unkwnf1 = *(float*)(unkwnll1 + 0xfc);
-        *(float*)(unkwnll1 + 0xe0) = actual_volume;
-        IceSSoundEng->data.field_0xf0 = 0;
-        IceSSoundEng->data.field_0xe4 = actual_volume * unkwnf1;
+        cSoundManager* snd_mgr = GetApplication()->data.data->soundManager;
+        float factor = snd_mgr->data.se_volume_factor1;
+        snd_mgr->data.se_volume1 = actual_volume;
+        IceSSoundEng->data.se_volume_flag1 = 0;
+        IceSSoundEng->data.se_volume1 = actual_volume * factor;
 
-        *(float*)(unkwnll1 + 0xe8) = actual_volume;
-        unkwnf1 = *(float*)(unkwnll1 + 0x104);
-        IceSSoundEng->data.field_0x128 = 0;
-        IceSSoundEng->data.field_0x11c = actual_volume * unkwnf1;
+        snd_mgr->data.se_volume2 = actual_volume;
+        factor = snd_mgr->data.se_volume_factor2;
+        IceSSoundEng->data.se_volume_flag2 = 0;
+        IceSSoundEng->data.se_volume2 = actual_volume * factor;
     }
     else
     {
@@ -102,16 +103,16 @@ void SetVoicesVolumeOverride(uint8_t volume)
         {
             actual_volume = 0.00001f;
         }
-        int64_t unkwnll1 = *(int64_t*)((int64_t)(GetApplication()->data.data) + 0x508);
-        float unkwnf1 = *(float*)(unkwnll1 + 0x100);
-        *(float*)(unkwnll1 + 0xe4) = actual_volume;
-        IceSSoundEng->data.field_0x10c = 0;
-        IceSSoundEng->data.field_0x100 = actual_volume * unkwnf1;
+        cSoundManager* snd_mgr = GetApplication()->data.data->soundManager;
+        float factor = snd_mgr->data.voices_volume_factor1;
+        snd_mgr->data.voices_volume1 = actual_volume;
+        IceSSoundEng->data.voices_volume_flag1 = 0;
+        IceSSoundEng->data.voices_volume1 = actual_volume * factor;
 
-        *(float*)(unkwnll1 + 0xec) = actual_volume;
-        unkwnf1 = *(float*)(unkwnll1 + 0x108);
-        IceSSoundEng->data.field_0x144 = 0;
-        IceSSoundEng->data.field_0x138 = actual_volume * unkwnf1;
+        snd_mgr->data.voices_volume2 = actual_volume;
+        factor = snd_mgr->data.voices_volume_factor2;
+        IceSSoundEng->data.voices_volume_flag2 = 0;
+        IceSSoundEng->data.voices_volume2 = actual_volume * factor;
     }
     else
     {
