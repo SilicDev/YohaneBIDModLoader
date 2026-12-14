@@ -35,7 +35,7 @@ struct cApplication_inner_data
     uint8_t data_0x31C[0x1D4];
     IceRand rand;
     cSoundManager* soundManager;
-    void* achievementManager;
+    void* achievementManager; // cAchievementManager
     uint8_t data_0x518[0x8];
 };
 
