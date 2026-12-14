@@ -15,5 +15,5 @@ struct cSceneManager //: IceTask
 
 struct cSceneManager_vftable
 {
-    cSceneManager* (*scalar_deleting_destructor)(cSceneManager*, uint32_t flags);
+    cSceneManager* (*destructor)(cSceneManager*, uint32_t flags);
 };

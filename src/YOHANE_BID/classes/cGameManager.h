@@ -50,5 +50,5 @@ struct cGameManager : IceTSharedInstance<cGameManager>
 
 struct cGameManager_vftable
 {
-    cGameManager* (*scalar_deleting_destructor)(cGameManager*, uint32_t flags);
+    cGameManager* (*destructor)(cGameManager*, uint32_t flags);
 };

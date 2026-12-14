@@ -41,7 +41,7 @@ struct cApplication : IceTSharedInstance<cApplication>
     
 struct cApplication_vftable
 {
-    cApplication* (*scalar_deleting_destructor)(cApplication*, uint32_t flags);
+    cApplication* (*destructor)(cApplication*, uint32_t flags);
 };
 
 DataPointer(cApplication_vftable, cApplication__vftable, (0xE73370 + base));
