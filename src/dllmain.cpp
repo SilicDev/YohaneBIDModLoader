@@ -39,7 +39,7 @@ static std::string save_redirect_path;
 std::vector<Mod> modlist;
 std::unordered_map<std::string, std::string> file_map;
 
-constexpr int modLoaderVersion[3] = { 0, 0, 5 };
+constexpr int modLoaderVersion[3] = { 0, 0, 6 };
 
 std::shared_ptr<FunctionHook<FILE**, FILE**, char*, int32_t, int32_t>> on_file_open;
 FILE** __fastcall OnFileOpen(FILE** _file, char* path, int32_t param_3, int32_t mode)
