@@ -113,7 +113,7 @@ TEST_SUITE("Logging")
 
     TEST_CASE("FileLogging" * doctest::timeout(5.0))
     {
-        const char* filename = "./tests/test.txt";
+        const char* filename = "./test.txt";
         auto writers = std::vector<std::shared_ptr<::logging::LogWriter>>();
         auto writer = std::make_shared<::logging::FileLogWriter>(filename);
         writer->set_pattern("[%Y-%m-%d %H:%M:%S] [%l] %v");
