@@ -183,6 +183,9 @@ namespace logging {
                         message.erase(pos, end - pos + 1);
                     }
                 }
+                if (pos == std::string::npos)
+                    break;
+                pos++;
             }
             return message;
         }
