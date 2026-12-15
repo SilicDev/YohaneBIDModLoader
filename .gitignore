@@ -505,3 +505,5 @@ FodyWeavers.xsd
 *.vcxproj
 *.filters
 *.sln
+_deps/
+*.cmake
